@@ -5,8 +5,14 @@
 
 PlayScene::PlayScene()
 {
-	//new Ground();
+	new Ground();
 	new Player();
+	// カメラ設定（位置, 注視点）
+	SetCameraPositionAndTarget_UpVecY(
+		VGet(0.0f, 10.0f, -10.0f),
+		VGet(0.0f, 0.0f, 0.0f)
+	);
+	SetCameraNearFar(0.1f, 1000.0f);
 }
 
 PlayScene::~PlayScene()
@@ -22,12 +28,7 @@ void PlayScene::Update()
 
 void PlayScene::Draw()
 {
-	// カメラ設定（位置, 注視点）
-	SetCameraPositionAndTarget_UpVecY(
-		VGet(0.0f, 10.0f, -10.0f),
-		VGet(0.0f, 0.0f, 0.0f)
-	);
-	SetCameraNearFar(0.1f, 1000.0f);
+
 
 	DrawString(0, 0, "PLAY SCENE", GetColor(255, 255, 255));
 	DrawString(100, 400, "Push [T]Key To Title", GetColor(255, 255, 255));

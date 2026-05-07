@@ -6,22 +6,22 @@ Ground::Ground()
 	hTexImage = LoadGraph("Assets//Texture5.png");
 
 	// 左上
-	v[0].pos = VGet(-5.0f, 0.0f, 5.0f);
+	v[0].pos = VGet(-50.0f, 0.0f, 50.0f);
 	v[0].u = 0.0f;
 	v[0].v = 0.0f;
 
 	// 右上
-	v[1].pos = VGet(5.0f, 0.0f, 5.0f);
+	v[1].pos = VGet(50.0f, 0.0f, 50.0f);
 	v[1].u = 1.0f;
 	v[1].v = 0.0f;
 
 	// 左下
-	v[2].pos = VGet(-5.0f, 0.0f, -5.0f);
+	v[2].pos = VGet(-50.0f, 0.0f, -50.0f);
 	v[2].u = 0.0f;
 	v[2].v = 1.0f;
 
 	// 右下
-	v[3].pos = VGet(5.0f, 0.0f, -5.0f);
+	v[3].pos = VGet(50.0f, 0.0f, -50.0f);
 	v[3].u = 1.0f;
 	v[3].v = 1.0f;
 

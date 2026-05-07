@@ -2,28 +2,28 @@
 #include "DxLib.h"
 
 namespace Input {
-	//ƒL[ƒ{[ƒhæ“¾ŠÖ˜A
+	//ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰å–å¾—é–¢é€£
 	const int KEY_MAX = 255;
-	char keyBuff[KEY_MAX];		//ƒL[ƒoƒbƒtƒ@ (Œ»ƒtƒŒ[ƒ€)
-	char keyBuffOld[KEY_MAX];	//1‚Â‘O‚ÌƒL[ƒoƒbƒtƒ@(‘OƒtƒŒ[ƒ€) 
-	char key_down[KEY_MAX];		//‰Ÿ‚³‚ê‚½uŠÔ 
-	char key_up[KEY_MAX];		//—£‚³‚ê‚½uŠÔ 
-	char Key_Keep[KEY_MAX];		//‰Ÿ‚µ‚Á‚Ï‚È‚µ
+	char keyBuff[KEY_MAX];		//ã‚­ãƒ¼ãƒãƒƒãƒ•ã‚¡ (ç¾ãƒ•ãƒ¬ãƒ¼ãƒ )
+	char keyBuffOld[KEY_MAX];	//1ã¤å‰ã®ã‚­ãƒ¼ãƒãƒƒãƒ•ã‚¡(å‰ãƒ•ãƒ¬ãƒ¼ãƒ ) 
+	char key_down[KEY_MAX];		//æŠ¼ã•ã‚ŒãŸç¬é–“ 
+	char key_up[KEY_MAX];		//é›¢ã•ã‚ŒãŸç¬é–“ 
+	int Key_Keep[KEY_MAX];		//æŠ¼ã—ã£ã±ãªã—
 }
 
 void Input::KeyStateUpdate()
 {
 	memcpy_s(keyBuffOld, sizeof(char) * KEY_MAX, keyBuff, sizeof(char) * KEY_MAX);
 
-	GetHitKeyStateAll(keyBuff);//‘S‚Ä‚ÌƒL[‚Ìó‘Ô‚ğæ“¾ 
+	GetHitKeyStateAll(keyBuff);//å…¨ã¦ã®ã‚­ãƒ¼ã®çŠ¶æ…‹ã‚’å–å¾— 
 
 	for (int i = 0; i < KEY_MAX; i++)
 	{
 		if (keyBuff[i] && keyBuffOld[i]) Key_Keep[i]++;
-		int key_xor = keyBuff[i] ^ keyBuffOld[i];	//‘OƒtƒŒ[ƒ€‚ÆŒ»ƒtƒŒ[ƒ€‚Ìxor
+		int key_xor = keyBuff[i] ^ keyBuffOld[i];	//å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã¨ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã®xor
 		if (key_xor) Key_Keep[i] = 0;
-		key_down[i] = key_xor & keyBuff[i];		//‰Ÿ‚³‚ê‚½uŠÔ = (Œ»ƒtƒŒ[ƒ€‚Ækey_xor‚ÌAND) 
-		key_up[i] = key_xor & keyBuffOld[i];	//—£‚³‚ê‚½uŠÔ = (‘OƒtƒŒ[ƒ€‚Ækey_xor‚ÌAND) 
+		key_down[i] = key_xor & keyBuff[i];		//æŠ¼ã•ã‚ŒãŸç¬é–“ = (ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã¨key_xorã®AND) 
+		key_up[i] = key_xor & keyBuffOld[i];	//é›¢ã•ã‚ŒãŸç¬é–“ = (å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã¨key_xorã®AND) 
 	}
 }
 
