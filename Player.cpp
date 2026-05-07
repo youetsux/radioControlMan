@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Camera.h"
 #include "Library/Input.h"	
 #include "Library/Time.h"
 #include <DxLib.h>
@@ -103,7 +104,9 @@ void Player::Update()
 	MV1SetPosition(hPlayer_, pos_);
 	MV1SetRotationXYZ(hPlayer_, VGet(0.0f, DirectX::XMConvertToRadians(INIT_ROT_Y + rotY_), 0.0f));
 
-	UpdateAnimation();// アニメーションの再生時間を更新
+	UpdateAnimation();
+
+	Camera::Update(pos_, dir_);
 }
 
 void Player::Draw()
