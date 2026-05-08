@@ -3,11 +3,23 @@
 #include "../Ground.h"
 #include "../Player.h"
 #include "../Camera.h"
+#include "../Goblin.h"
 
 PlayScene::PlayScene()
 {
+	SetUseLighting(TRUE);
+
+	// 環境光：影側も少し見えるようにする
+	SetGlobalAmbientLight(GetColorF(0.5f, 0.5f, 0.5f, 1.0f));
+
+	// 平行光：斜め上から照らす
+	SetLightEnable(TRUE);
+	ChangeLightTypeDir(VGet(-0.5f, -1.0f, 0.5f));
+	SetLightDifColor(GetColorF(1.0f, 1.0f, 1.0f, 1.0f));
+
 	new Ground();
 	new Player();
+	new Goblin();
 	Camera::Init();
 }
 
